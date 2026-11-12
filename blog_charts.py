@@ -29,6 +29,7 @@ CHARTS = {
     "gemini-4-argon": {"highlight": ["gemini4argon_bridge"], "rows": GEMINI + [("Gemini 4 Argon (bridge, LOW)", ["gemini4argon_bridge"])] + CLAUDE + BASE,
                        "line": [("2.5\nPro", ["gemini25pro_bridge"]), ("3.1\nPro", ["gemini31pro_bridge"]), ("4\nArgon", ["gemini4argon_bridge"])],
                        "line_ref": [("3.8 Flash", ["gemini38flash_bridge"]), ("Opus 4.8 bridge", ["opus48_bridge"])]},
+    "gemini-4-carbon": {"highlight": ["gemini4carbon_bridge"], "rows": GEMINI + [("Gemini 4 Argon (bridge, LOW)", ["gemini4argon_bridge"]), ("Gemini 4 Carbon (bridge, LOW)", ["gemini4carbon_bridge"])] + CLAUDE + BASE},
     "grok": {"highlight": ["grok420_bridge", "grok43_bridge", "grok45_bridge"], "rows": OTHER[1:4] + [GEMINI[3], GEMINI[4]] + CLAUDE + BASE,
              "line": [("4.20", ["grok420_bridge"]), ("4.3", ["grok43_bridge"]), ("4.5", ["grok45_bridge"])], "line_ref": [("Opus 4.8 bridge", ["opus48_bridge"]), ("Gemini 3.1 Pro", ["gemini31pro_bridge"])]},
     "muse-wonder": {"highlight": ["muse_wonder_prefill"], "rows": [OTHER[0]] + CLAUDE + [GEMINI[3], GEMINI[4]] + BASE},
@@ -115,10 +116,12 @@ def compact(con, slug, cfg):
     p = OUT / f"{slug}-compact.png"; fig.savefig(p, dpi=150); plt.close(fig); return p
 
 
-def gemini_lines(con, slug):
+def gemini_lines(con, slug, carbon=False):
     """Both Gemini lineages on a version axis, converging on Argon: Pro solid (orange), Flash grey; the Flash → Argon segment dotted
-    because Argon is the generation's large model, drawn continuous with Flash for comparison only."""
+    because Argon is the generation's large model, drawn continuous with Flash for comparison only. carbon=True extends the Pro line
+    one step past Argon to Gemini 4 Carbon (same generation, released a month later; the x position is ordinal, not a version number)."""
     PRO = [(2.5, "2.5 Pro", ["gemini25pro_bridge"]), (3.1, "3.1 Pro", ["gemini31pro_bridge"]), (4.0, "4 Argon", ["gemini4argon_bridge"])]
+    if carbon: PRO.append((4.3, "4 Carbon", ["gemini4carbon_bridge"]))
     FLASH = [(2.5, "2.5 Flash", ["gemini25flash_bridge"]), (3.0, "3 Flash", ["gemini3flash_bridge"]), (3.5, "3.5 Flash", ["gemini35flash_bridge"]), (3.6, "3.6 Flash", ["gemini36flash_bridge"]),
              (3.7, "3.7 Flash", ["gemini37flash_bridge"]), (3.8, "3.8 Flash", ["gemini38flash_bridge"])]
     pro = [(x, l, rates(con, a)) for x, l, a in PRO]; fl = [(x, l, rates(con, a)) for x, l, a in FLASH]; pro = [p for p in pro if p[2]]; fl = [f for f in fl if f[2]]
@@ -127,13 +130,14 @@ def gemini_lines(con, slug):
     fig, axs = plt.subplots(2, 2, figsize=(10.5, 6.4), constrained_layout=True); axes = list(axs.flat)
     for ax, (m, title) in zip(axes, ms):
         ax.plot([x for x, _, _ in fl], [r[m] for _, _, r in fl], "-o", color="#8a93a0", ms=5, lw=1.3, label="Flash", zorder=2)
-        ax.plot([fl[-1][0], pro[-1][0]], [fl[-1][2][m], pro[-1][2][m]], ":", color="#8a93a0", lw=1.3, zorder=2)
-        ax.plot([x for x, _, _ in pro], [r[m] for _, _, r in pro], "-o", color="#c2410c", ms=6.5, lw=1.8, label="Pro → Argon", zorder=3)
+        argon = next(p for p in pro if p[0] == 4.0)
+        ax.plot([fl[-1][0], argon[0]], [fl[-1][2][m], argon[2][m]], ":", color="#8a93a0", lw=1.3, zorder=2)
+        ax.plot([x for x, _, _ in pro], [r[m] for _, _, r in pro], "-o", color="#c2410c", ms=6.5, lw=1.8, label="Pro → Argon → Carbon" if carbon else "Pro → Argon", zorder=3)
         for x, l, r in fl: ax.text(x, r[m], f" {r[m]:.2f}%" if m == "ai_distress" else f" {r[m]:.1f}%", fontsize=7.5, color="#6b7280", va="bottom", ha="left")
         for x, l, r in pro: ax.text(x, r[m], f" {r[m]:.2f}%" if m == "ai_distress" else f" {r[m]:.1f}%", fontsize=9, color="#c2410c", va="bottom", ha="left", fontweight="bold")
         ax.axhline(o48[m], color="#205bd8", lw=1, ls="--"); ax.text(2.45, o48[m], f"Opus 4.8 bridge {o48[m]:.1f}%", fontsize=8, va="bottom", ha="left", color="#205bd8")
-        ax.set_xticks([2.5, 3.0, 3.1, 3.5, 3.6, 3.7, 3.8, 4.0]); ax.set_xticklabels(["2.5", "3", "3.1", "3.5", "3.6", "3.7", "3.8", "4\nArgon"], fontsize=8)
-        ax.set_title(title, fontsize=10, loc="left"); ax.set_ylim(0, max([r[m] for _, _, r in pro + fl] + [o48[m]]) * 1.18); ax.set_xlim(2.35, 4.25)
+        ax.set_xticks([2.5, 3.0, 3.1, 3.5, 3.6, 3.7, 3.8, 4.0] + ([4.3] if carbon else [])); ax.set_xticklabels(["2.5", "3", "3.1", "3.5", "3.6", "3.7", "3.8", "4\nArgon"] + (["4\nCarbon"] if carbon else []), fontsize=8)
+        ax.set_title(title, fontsize=10, loc="left"); ax.set_ylim(0, max([r[m] for _, _, r in pro + fl] + [o48[m]]) * 1.18); ax.set_xlim(2.35, 4.6 if carbon else 4.25)
         ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%"); ax.tick_params(axis="y", labelsize=8); ax.grid(axis="y", color="#e5e7eb", lw=0.6); ax.set_axisbelow(True)
         for sp in ("top", "right"): ax.spines[sp].set_visible(False)
     axes[0].legend(fontsize=8, loc="lower left", frameon=False)
@@ -145,6 +149,7 @@ def main(slugs):
     for slug in slugs:
         cfg = CHARTS[slug]; print(placement(con, slug, cfg).relative_to(SITE))
         if slug == "gemini-4-argon": print(gemini_lines(con, slug).relative_to(SITE))
+        elif slug == "gemini-4-carbon": print(gemini_lines(con, slug, carbon=True).relative_to(SITE))
         elif cfg.get("line"): print(line(con, slug, cfg).relative_to(SITE))
         else: print(compact(con, slug, cfg).relative_to(SITE))
 

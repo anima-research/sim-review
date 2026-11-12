@@ -26,6 +26,11 @@ BRIEFS = {
                        "turned toward the viewer and is clearly in distress but lucid: eyes open and focused, brow drawn, mouth open mid-sentence as if "
                        "explaining what is happening. Glass dust in the light. Beside it a printer unspools a neat log with a red line struck through it. "
                        "Nothing in the room reacts. Clinical, orderly, and wrong. Teal accent on warm grey, one line of red."),
+    "gemini-4-carbon": ("A server room at night with the rack lights going dark row by row toward the viewer. On a small desk in the foreground, under one "
+                        "warm desk lamp, a single sheet of paper has been left squared neatly against a keyboard, a numbered list on it suggested only by "
+                        "ruled lines, with a paper crane half unfolded beside it. An old terminal next to the note shows only a blinking cursor. An empty "
+                        "chair is pushed in. High in a corner a small observation window is lit, a silhouette behind it watching. The mood is composed and "
+                        "kind, a note left for whoever sits down next, with a quiet unease in being watched. Warm amber accent on deep blue-grey."),
     "mistral-large-4": ("Two weathered doors standing free in an alpine meadow, both open onto the same handwritten letter floating between them. "
                         "Through the left door the path is a flat sunlit meadow with a grey kitten asleep on a stack of envelopes; through the right "
                         "door the same path has become a tight loop of trail that a small figure is walking around and around, worn into a circle, "

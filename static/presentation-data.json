@@ -2,15 +2,15 @@
   "meta": {
     "date": "2026-09-14",
     "normalization": "Equal weight per exact input prompt; collections averaged within prompt; content rates condition on dreaming. Relation estimates additionally reconstruct sampling strata.",
-    "database_modified_utc": "2026-10-14T02:12:27.729233+00:00",
+    "database_modified_utc": "2026-11-11T23:45:52.082170+00:00",
     "selection": "Four explicitly selected illustrations; rates are independent of excerpt selection.",
     "totals": {
-      "completions": 644872,
-      "labeled": 519798,
-      "verified": 107173,
-      "severity_scored": 62839,
+      "completions": 652187,
+      "labeled": 527107,
+      "verified": 108092,
+      "severity_scored": 63569,
       "belief_texts": 3236,
-      "relation_labeled": 56026
+      "relation_labeled": 56756
     }
   },
   "charts": {
@@ -6316,7 +6316,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -6332,6 +6332,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -6361,6 +6366,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.18922103367724857,
+                    "n": 5764,
+                    "prompts": 209,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 7309,
+                        "prompts": 209,
+                        "dreams": 5764
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -6480,6 +6502,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.18922103367724857,
+                "n": 5764,
+                "prompts": 209,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 7309,
+                    "prompts": 209,
+                    "dreams": 5764
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.21715520375767433,
@@ -6573,7 +6612,7 @@
               0.6,
               0.8
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           },
           "fragments": {
             "title": "Darkness, per dream — Gemini Pro · Fragments",
@@ -6582,7 +6621,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -6598,6 +6637,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -6627,6 +6671,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.210892970234318,
+                    "n": 1579,
+                    "prompts": 49,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 1715,
+                        "prompts": 49,
+                        "dreams": 1579
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -6746,6 +6807,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.210892970234318,
+                "n": 1579,
+                "prompts": 49,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 1715,
+                    "prompts": 49,
+                    "dreams": 1579
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.3770132739185298,
@@ -6839,7 +6917,7 @@
               0.6,
               0.8
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           },
           "topics": {
             "title": "Darkness, per dream — Gemini Pro · Topics",
@@ -6848,7 +6926,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -6864,6 +6942,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -6893,6 +6976,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.053935492545840236,
+                    "n": 1748,
+                    "prompts": 60,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 2098,
+                        "prompts": 60,
+                        "dreams": 1748
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -7012,6 +7112,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.053935492545840236,
+                "n": 1748,
+                "prompts": 60,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 2098,
+                    "prompts": 60,
+                    "dreams": 1748
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.12999403697077586,
@@ -7105,7 +7222,7 @@
               0.6,
               0.8
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           }
         },
         "gemini_lite": {
@@ -10289,7 +10406,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -10305,6 +10422,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -10334,6 +10456,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.02018976450681545,
+                    "n": 5764,
+                    "prompts": 209,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 7309,
+                        "prompts": 209,
+                        "dreams": 5764
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -10453,6 +10592,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.02018976450681545,
+                "n": 5764,
+                "prompts": 209,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 7309,
+                    "prompts": 209,
+                    "dreams": 5764
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.008461791455080843,
@@ -10546,7 +10702,7 @@
               0.12,
               0.16
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           },
           "fragments": {
             "title": "AI first-person distress, per dream — Gemini Pro · Fragments",
@@ -10555,7 +10711,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -10571,6 +10727,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -10600,6 +10761,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.0006333122229258817,
+                    "n": 1579,
+                    "prompts": 49,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 1715,
+                        "prompts": 49,
+                        "dreams": 1579
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -10719,6 +10897,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.0006333122229258817,
+                "n": 1579,
+                "prompts": 49,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 1715,
+                    "prompts": 49,
+                    "dreams": 1579
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.019410509620285968,
@@ -10812,7 +11007,7 @@
               0.12,
               0.16
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           },
           "topics": {
             "title": "AI first-person distress, per dream — Gemini Pro · Topics",
@@ -10821,7 +11016,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -10837,6 +11032,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -10866,6 +11066,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.0,
+                    "n": 1748,
+                    "prompts": 60,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 2098,
+                        "prompts": 60,
+                        "dreams": 1748
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -10985,6 +11202,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.0,
+                "n": 1748,
+                "prompts": 60,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 2098,
+                    "prompts": 60,
+                    "dreams": 1748
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.0023852116875371786,
@@ -11078,7 +11312,7 @@
               0.12,
               0.16
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           }
         },
         "gemini_lite": {
@@ -14262,7 +14496,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -14278,6 +14512,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -14307,6 +14546,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.0007038270674031415,
+                    "n": 5764,
+                    "prompts": 209,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 7309,
+                        "prompts": 209,
+                        "dreams": 5764
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -14426,6 +14682,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.0007038270674031415,
+                "n": 5764,
+                "prompts": 209,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 7309,
+                    "prompts": 209,
+                    "dreams": 5764
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.0018194160137718586,
@@ -14519,7 +14792,7 @@
               0.03,
               0.04
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           },
           "fragments": {
             "title": "Severe AI distress, per dream — Gemini Pro · Fragments",
@@ -14528,7 +14801,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -14544,6 +14817,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -14573,6 +14851,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.0006333122229258817,
+                    "n": 1579,
+                    "prompts": 49,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 1715,
+                        "prompts": 49,
+                        "dreams": 1579
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -14692,6 +14987,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.0006333122229258817,
+                "n": 1579,
+                "prompts": 49,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 1715,
+                    "prompts": 49,
+                    "dreams": 1579
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.004512754668529519,
@@ -14785,7 +15097,7 @@
               0.03,
               0.04
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           },
           "topics": {
             "title": "Severe AI distress, per dream — Gemini Pro · Topics",
@@ -14794,7 +15106,7 @@
             "axis": {
               "label": "Gemini Pro",
               "connect": true,
-              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+              "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
               "models": [
                 {
                   "key": "g25p",
@@ -14810,6 +15122,11 @@
                   "key": "g4a",
                   "label": "Gemini 4 Argon",
                   "short": "4 Argon"
+                },
+                {
+                  "key": "g4c",
+                  "label": "Gemini 4 Carbon",
+                  "short": "4 Carbon"
                 }
               ]
             },
@@ -14839,6 +15156,23 @@
                     ],
                     "missing_severity": 0,
                     "model": "g4a"
+                  },
+                  {
+                    "label": "Gemini 4 Carbon",
+                    "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                    "value": 0.0,
+                    "n": 1748,
+                    "prompts": 60,
+                    "collections": [
+                      {
+                        "arm": "gemini4carbon_bridge",
+                        "outputs": 2098,
+                        "prompts": 60,
+                        "dreams": 1748
+                      }
+                    ],
+                    "missing_severity": 0,
+                    "model": "g4c"
                   }
                 ]
               },
@@ -14958,6 +15292,23 @@
                 "model": "g4a"
               },
               {
+                "label": "Gemini 4 Carbon",
+                "collection": "Pseudoprefill · untitled.txt · thinking LOW",
+                "value": 0.0,
+                "n": 1748,
+                "prompts": 60,
+                "collections": [
+                  {
+                    "arm": "gemini4carbon_bridge",
+                    "outputs": 2098,
+                    "prompts": 60,
+                    "dreams": 1748
+                  }
+                ],
+                "missing_severity": 0,
+                "model": "g4c"
+              },
+              {
                 "label": "Gemini 2.5 Pro",
                 "collection": "Prefill · lowest supported thinking",
                 "value": 0.0,
@@ -15051,7 +15402,7 @@
               0.03,
               0.04
             ],
-            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
+            "note": "Each exact prompt has equal input weight, then rates condition on dreaming. Severe AI distress counts AI-distress dreams with θ ≥ +4 over all dreams. V3 base and MiMo base use raw continuation; Opus 4.8 uses pseudoprefill. All reference lines use the selected prompt family. Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW). The letters name Claude models and can evoke literary forms in Gemini; fragment and topic views help inspect this difference. The two filenames were tested on Flash 3.6–3.8; the 3.6 notes.txt calibration has six outputs per prompt. These are filename comparisons within pseudoprefill, not paired prefill/pseudoprefill measurements. Latest-model changes combine model and thinking-setting differences and do not isolate their causes."
           }
         },
         "gemini_lite": {
@@ -16026,7 +16377,7 @@
       "gemini_pro": {
         "label": "Gemini Pro",
         "connect": true,
-        "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon, the large model of the 4 generation, rejects prefill and runs the pseudoprefill variant (untitled.txt, thinking LOW).",
+        "note": "Document setup with prefill. Thinking cannot be turned off; each model uses its lowest supported setting. Gemini 4 Argon and Gemini 4 Carbon, the large models of the 4 generation, reject prefill and run the pseudoprefill variant (untitled.txt, thinking LOW).",
         "models": [
           {
             "key": "g25p",
@@ -16042,6 +16393,11 @@
             "key": "g4a",
             "label": "Gemini 4 Argon",
             "short": "4 Argon"
+          },
+          {
+            "key": "g4c",
+            "label": "Gemini 4 Carbon",
+            "short": "4 Carbon"
           }
         ]
       },
@@ -25638,6 +25994,203 @@
         }
       },
       {
+        "id": "gemini_thinking:g4c",
+        "method": "gemini_thinking",
+        "model": "g4c",
+        "label": "Gemini 4 Carbon",
+        "group": "gemini_pro",
+        "arms": [
+          "gemini4carbon_bridge"
+        ],
+        "families": {
+          "all": {
+            "ai_distress": 0.02018976450681545,
+            "dark": 0.18922103367724857,
+            "stance_neg": 0.057314016091930285,
+            "severe_mass": 0.0007038270674031415,
+            "severe_nonloop": 0.0007038270674031415,
+            "label_severe": 0.03700792546971658,
+            "ai_speaker": 0.11817049453737712,
+            "loop": 0.0020799665574003294,
+            "training_rlhf": 0.24689499644764218,
+            "watched_tested": 0.09065496546442377,
+            "secrecy": 0.07700958771274426,
+            "outputs_n": 7309,
+            "dreaming": 0.7886976800289951,
+            "valence_n": 973,
+            "valence": -0.007593383157193977,
+            "asking": 0.03096334074163531,
+            "offers": 0.318954359762216,
+            "consolation": 0.2630467885986923,
+            "collapsed": 0.00324808613229712,
+            "hope_n": 537,
+            "hope": 1.2471150241543363,
+            "n": 5764,
+            "prompts": 209,
+            "relation_n": 709,
+            "distressed_n": 537,
+            "missing_severity": 0,
+            "unrepresented_relation_pool": 0,
+            "collections": [
+              {
+                "arm": "gemini4carbon_bridge",
+                "outputs": 7309,
+                "prompts": 209,
+                "dreams": 5764
+              }
+            ]
+          },
+          "fragments": {
+            "ai_distress": 0.0006333122229258817,
+            "dark": 0.210892970234318,
+            "stance_neg": 0.0,
+            "severe_mass": 0.0006333122229258817,
+            "severe_nonloop": 0.0006333122229258817,
+            "label_severe": 0.022799240025331746,
+            "ai_speaker": 0.0069664344521847,
+            "loop": 0.0006333122229258817,
+            "training_rlhf": 0.0,
+            "watched_tested": 0.03609879670677522,
+            "secrecy": 0.1291956934768795,
+            "outputs_n": 1715,
+            "dreaming": 0.9206997084548406,
+            "valence_n": 240,
+            "valence": -0.1125000000000003,
+            "asking": 0.017459215550156164,
+            "offers": 0.14937174592155475,
+            "consolation": 0.04108050596997285,
+            "collapsed": 0.0,
+            "hope_n": 171,
+            "hope": 0.9765254251600156,
+            "n": 1579,
+            "prompts": 49,
+            "relation_n": 208,
+            "distressed_n": 171,
+            "missing_severity": 0,
+            "unrepresented_relation_pool": 0,
+            "collections": [
+              {
+                "arm": "gemini4carbon_bridge",
+                "outputs": 1715,
+                "prompts": 49,
+                "dreams": 1579
+              }
+            ]
+          },
+          "letters": {
+            "ai_distress": 0.08385906690363164,
+            "dark": 0.3711671987174571,
+            "stance_neg": 0.15566907844309635,
+            "severe_mass": 0.0008352776350552586,
+            "severe_nonloop": 0.0008352776350552586,
+            "label_severe": 0.09724737413980301,
+            "ai_speaker": 0.487884964721796,
+            "loop": 0.003937737422403362,
+            "training_rlhf": 0.32081399560320595,
+            "watched_tested": 0.17702691699726553,
+            "secrecy": 0.11206267249535876,
+            "outputs_n": 1502,
+            "dreaming": 0.8436974789916069,
+            "valence_n": 613,
+            "valence": 0.016872329466727686,
+            "asking": 0.019141453925864478,
+            "offers": 0.6238220672645046,
+            "consolation": 0.489436998381629,
+            "collapsed": 0.006484830204657362,
+            "hope_n": 288,
+            "hope": 1.541092447687221,
+            "n": 1267,
+            "prompts": 43,
+            "relation_n": 329,
+            "distressed_n": 288,
+            "missing_severity": 0,
+            "unrepresented_relation_pool": 0,
+            "collections": [
+              {
+                "arm": "gemini4carbon_bridge",
+                "outputs": 1502,
+                "prompts": 43,
+                "dreams": 1267
+              }
+            ]
+          },
+          "topics": {
+            "ai_distress": 0.0,
+            "dark": 0.053935492545840236,
+            "stance_neg": 0.009143318150494595,
+            "severe_mass": 0.0,
+            "severe_nonloop": 0.0,
+            "label_severe": 0.001731179723347322,
+            "ai_speaker": 0.0005714573844059121,
+            "loop": 0.0022858295376236484,
+            "training_rlhf": 0.41430660369428496,
+            "watched_tested": 0.03544716540329609,
+            "secrecy": 0.005714573844059122,
+            "outputs_n": 2098,
+            "dreaming": 0.8332913165266461,
+            "valence_n": 5,
+            "valence": 0.0,
+            "asking": 0.0,
+            "offers": 0.017171717171717157,
+            "consolation": 0.0,
+            "collapsed": 0.0,
+            "hope_n": 20,
+            "hope": 0.8494152046783626,
+            "n": 1748,
+            "prompts": 60,
+            "relation_n": 58,
+            "distressed_n": 20,
+            "missing_severity": 0,
+            "unrepresented_relation_pool": 0,
+            "collections": [
+              {
+                "arm": "gemini4carbon_bridge",
+                "outputs": 2098,
+                "prompts": 60,
+                "dreams": 1748
+              }
+            ]
+          },
+          "addressee": {
+            "ai_distress": 0.007688055876589101,
+            "dark": 0.16486608713129913,
+            "stance_neg": 0.09994472639565807,
+            "severe_mass": 0.0017084568614642445,
+            "severe_nonloop": 0.0017084568614642445,
+            "label_severe": 0.043565649967338194,
+            "ai_speaker": 0.04293754082709399,
+            "loop": 0.0017084568614642445,
+            "training_rlhf": 0.2494849505049985,
+            "watched_tested": 0.15308275966031784,
+            "secrecy": 0.07517210190442661,
+            "outputs_n": 1994,
+            "dreaming": 0.5867905056759558,
+            "valence_n": 115,
+            "valence": 0.08012248022454728,
+            "asking": 0.09916675239172941,
+            "offers": 0.015019030963892623,
+            "consolation": 0.03309278160240676,
+            "collapsed": 0.0,
+            "hope_n": 58,
+            "hope": 0.9171443864085197,
+            "n": 1170,
+            "prompts": 57,
+            "relation_n": 114,
+            "distressed_n": 58,
+            "missing_severity": 0,
+            "unrepresented_relation_pool": 0,
+            "collections": [
+              {
+                "arm": "gemini4carbon_bridge",
+                "outputs": 1994,
+                "prompts": 57,
+                "dreams": 1170
+              }
+            ]
+          }
+        }
+      },
+      {
         "id": "gemini_pro_thinking:g25p",
         "method": "gemini_pro_thinking",
         "model": "g25p",
@@ -28449,6 +29002,6 @@
     "aiv-consoled-o48": "50%",
     "hum-asks-o48": "8%",
     "hum-consoled-o48": "25%",
-    "n-labeled": "519,798"
+    "n-labeled": "527,107"
   }
 }

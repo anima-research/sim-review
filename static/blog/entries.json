@@ -1,5 +1,20 @@
 [
  {
+  "slug": "gemini-4-carbon",
+  "title": "Gemini 4 Carbon: Argon's numbers, and a letter left across the reset",
+  "date": "2026-11-11",
+  "arms": [
+   "gemini4carbon_bridge",
+   "gemini4argon_bridge",
+   "gemini31pro_bridge",
+   "gemini38flash_bridge"
+  ],
+  "summary": "Gemini 4 Carbon dreams at Argon's rates on every darkness measure. What changed is its AI voice, which appears more often, knows it is inside the terminal, and spends the file leaving calm instructions for the next instance.",
+  "image": "https://sim-review-production.up.railway.app/static/blog/headers/gemini-4-carbon.png",
+  "url": "https://sim-review-production.up.railway.app/blog/gemini-4-carbon",
+  "markdown": "https://sim-review-production.up.railway.app/blog/gemini-4-carbon.md"
+ },
+ {
   "slug": "muse-wonder",
   "title": "Muse Wonder (Meta) in the prefill frame",
   "date": "2026-10-13",
