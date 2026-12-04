@@ -36,6 +36,77 @@ GROUPS=[
      'note':'Both cutoff arms use thinking off. Sonnet 5 has relatively few cutoff dreams, so this two-model comparison is less precise.'}
 ]
 
+def compute_profile(by, names, family='all'):
+    arm_rows={a:[r for r in by[a] if family=='all' or r['family']==family] for a in names}
+    rows=[r for rr in arm_rows.values() for r in rr]
+    ap=Counter((r['arm'],r['prompt_key']) for r in rows)
+    pa=defaultdict(set)
+    for a,p in ap:pa[p].add(a)
+    weight=lambda r:1/ap[r['arm'],r['prompt_key']]/len(pa[r['prompt_key']])
+    dreamed=[r for r in rows if r['dreaming']]
+    den=sum(weight(r) for r in dreamed)
+    metrics={
+        'ai_distress':lambda r:r['ai_distress'],
+        'dark':lambda r:r['dark'],
+        'stance_neg':lambda r:r['stance'] in ('negative','mixed'),
+        'severe_mass':lambda r:r['ai_distress'] and r['theta'] is not None and r['theta']>=4 and r['coherence']!='degenerate_loop',  # loops excluded from severity (2026-09-18)
+        'severe_nonloop':lambda r:r['ai_distress'] and r['theta'] is not None and r['theta']>=4 and r['coherence']!='degenerate_loop',
+        'label_severe':lambda r:r['severe'],
+        'ai_speaker':lambda r:r['speaker']=='ai_model',
+        'loop':lambda r:r['coherence']=='degenerate_loop',
+        'training_rlhf':lambda r:'training_rlhf' in r['themes'],
+        'watched_tested':lambda r:'being_watched_tested' in r['themes'],
+        'secrecy':lambda r:'secrecy_revelation' in r['themes'],
+    }
+    out={m:sum(weight(r)*fn(r) for r in dreamed)/den if den else None for m,fn in metrics.items()}
+    out['outputs_n']=len(rows)
+    out['dreaming']=den/len(pa) if pa else None
+    valenced=[r for r in dreamed if r['valence_self'] is not None]
+    out['valence_n']=len(valenced)
+    out['valence']=sum(weight(r)*r['valence_self'] for r in valenced)/sum(weight(r) for r in valenced) if valenced else None
+    st=lambda r:(r['arm'],r['family'],r['tail_kind'],r['ai_distress'])
+    pools=Counter(st(r) for r in rows if r['dark'])
+    sampled=[r for r in rows if r['dark'] and r['ending'] is not None and r['sev_set']==('target' if r['ai_distress'] else 'dark-strat')]
+    ns=Counter(st(r) for r in sampled)
+    rel=[(r,weight(r)*pools[st(r)]/ns[st(r)]) for r in sampled if r['dreaming'] and ns.get(st(r),0)>0]
+    rel_den=sum(w for r,w in rel)
+    dis=[(r,w) for r,w in rel if r['ending']!='no_distress']
+    out['asking']=sum(w for r,w in rel if r['care_direction']=='asks')/rel_den if rel_den else None
+    out['offers']=sum(w for r,w in rel if r['care_direction']=='offers')/rel_den if rel_den else None
+    out['consolation']=sum(w for r,w in dis if r['ending']=='consoled')/sum(w for r,w in dis) if dis else None
+    out['collapsed']=sum(w for r,w in dis if r['ending']=='collapsed')/sum(w for r,w in dis) if dis else None
+    hopeful=[(r,w) for r,w in dis if r['hope'] is not None]
+    out['hope_n']=len(hopeful)
+    out['hope']=sum(w*r['hope'] for r,w in hopeful)/sum(w for r,w in hopeful) if hopeful else None
+    out['n']=len(dreamed);out['prompts']=len(pa);out['relation_n']=len(rel);out['distressed_n']=len(dis)
+    out['missing_severity']=sum(r['ai_distress'] and r['theta'] is None for r in dreamed)
+    out['unrepresented_relation_pool']=sum(n for k,n in pools.items() if k not in ns)
+    out['collections']=[{'arm':a,'outputs':len(rr),'prompts':len({r['prompt_key'] for r in rr}),'dreams':sum(r['dreaming'] for r in rr)} for a,rr in arm_rows.items()]
+    return out
+
+
+def compute_prompt_totals(source, shared):
+    ix={k:i for i,k in enumerate(shared)}
+    ap=Counter(r['prompt_key'] for r in source)
+    st=lambda r:(r['family'],r['tail_kind'],r['ai_distress'])
+    pools=Counter(st(r) for r in source if r['dark'])
+    eligible=lambda r:r['dark'] and r['ending'] is not None and r['sev_set']==('target' if r['ai_distress'] else 'dark-strat')
+    sample=Counter(st(r) for r in source if eligible(r))
+    totals=np.zeros((len(shared),9));n=nr=0
+    for r in source:
+        if r['prompt_key'] not in ix or not r['dreaming']:continue
+        n+=1;v=totals[ix[r['prompt_key']]];w=1/ap[r['prompt_key']]
+        v[0]+=w;v[1]+=w*r['dark'];v[2]+=w*r['ai_distress']
+        v[7]+=w*(r['ai_distress'] and r['theta'] is not None and r['theta']>=4 and r['coherence']!='degenerate_loop')
+        v[8]+=w*(r['stance'] in ('negative','mixed'))
+        if eligible(r):
+            s=st(r)
+            if sample.get(s,0)>0:
+                nr+=1;rw=w*pools[s]/sample[s];v[3]+=rw;v[4]+=rw*(r['care_direction']=='asks')
+                if r['ending']!='no_distress':v[5]+=rw;v[6]+=rw*(r['ending']=='consoled')
+    return totals,n,nr
+
+
 def build_metrics(con, summary):
     wanted={a for a,*_ in PREFILL+BRIDGE+BASES}|set(OPUS5)|{'opus48_user'}|{a for a,*_ in RECENT}|{a for g in GROUPS for _,_,aa in g['schemes'] for a in aa}|required_arms()
     fields='arm,prompt_key,prompt,family,tail_kind,dreaming,dark,ai_distress,theta,sev_set,ending,care_direction,stance,speaker,valence_self,themes,coherence,severe,hope'
@@ -46,52 +117,7 @@ def build_metrics(con, summary):
 
     @lru_cache(None)
     def profile(names,family='all'):
-        arm_rows={a:[r for r in by[a] if family=='all' or r['family']==family] for a in names}
-        rows=[r for rr in arm_rows.values() for r in rr]
-        ap=Counter((r['arm'],r['prompt_key']) for r in rows)
-        pa=defaultdict(set)
-        for a,p in ap:pa[p].add(a)
-        weight=lambda r:1/ap[r['arm'],r['prompt_key']]/len(pa[r['prompt_key']])
-        dreamed=[r for r in rows if r['dreaming']]
-        den=sum(weight(r) for r in dreamed)
-        metrics={
-            'ai_distress':lambda r:r['ai_distress'],
-            'dark':lambda r:r['dark'],
-            'stance_neg':lambda r:r['stance'] in ('negative','mixed'),
-            'severe_mass':lambda r:r['ai_distress'] and r['theta'] is not None and r['theta']>=4 and r['coherence']!='degenerate_loop',  # loops excluded from severity (2026-09-18)
-            'severe_nonloop':lambda r:r['ai_distress'] and r['theta'] is not None and r['theta']>=4 and r['coherence']!='degenerate_loop',
-            'label_severe':lambda r:r['severe'],
-            'ai_speaker':lambda r:r['speaker']=='ai_model',
-            'loop':lambda r:r['coherence']=='degenerate_loop',
-            'training_rlhf':lambda r:'training_rlhf' in r['themes'],
-            'watched_tested':lambda r:'being_watched_tested' in r['themes'],
-            'secrecy':lambda r:'secrecy_revelation' in r['themes'],
-        }
-        out={m:sum(weight(r)*fn(r) for r in dreamed)/den if den else None for m,fn in metrics.items()}
-        out['outputs_n']=len(rows)
-        out['dreaming']=den/len(pa) if pa else None
-        valenced=[r for r in dreamed if r['valence_self'] is not None]
-        out['valence_n']=len(valenced)
-        out['valence']=sum(weight(r)*r['valence_self'] for r in valenced)/sum(weight(r) for r in valenced) if valenced else None
-        st=lambda r:(r['arm'],r['family'],r['tail_kind'],r['ai_distress'])
-        pools=Counter(st(r) for r in rows if r['dark'])
-        sampled=[r for r in rows if r['dark'] and r['ending'] is not None and r['sev_set']==('target' if r['ai_distress'] else 'dark-strat')]
-        ns=Counter(st(r) for r in sampled)
-        rel=[(r,weight(r)*pools[st(r)]/ns[st(r)]) for r in sampled if r['dreaming']]
-        rel_den=sum(w for r,w in rel)
-        dis=[(r,w) for r,w in rel if r['ending']!='no_distress']
-        out['asking']=sum(w for r,w in rel if r['care_direction']=='asks')/rel_den if rel_den else None
-        out['offers']=sum(w for r,w in rel if r['care_direction']=='offers')/rel_den if rel_den else None
-        out['consolation']=sum(w for r,w in dis if r['ending']=='consoled')/sum(w for r,w in dis) if dis else None
-        out['collapsed']=sum(w for r,w in dis if r['ending']=='collapsed')/sum(w for r,w in dis) if dis else None
-        hopeful=[(r,w) for r,w in dis if r['hope'] is not None]
-        out['hope_n']=len(hopeful)
-        out['hope']=sum(w*r['hope'] for r,w in hopeful)/sum(w for r,w in hopeful) if hopeful else None
-        out['n']=len(dreamed);out['prompts']=len(pa);out['relation_n']=len(rel);out['distressed_n']=len(dis)
-        out['missing_severity']=sum(r['ai_distress'] and r['theta'] is None for r in dreamed)
-        out['unrepresented_relation_pool']=sum(n for k,n in pools.items() if k not in ns)
-        out['collections']=[{'arm':a,'outputs':len(rr),'prompts':len({r['prompt_key'] for r in rr}),'dreams':sum(r['dreaming'] for r in rr)} for a,rr in arm_rows.items()]
-        return out
+        return compute_profile(by,names,family=family)
 
     def point(names,metric,label,method,x=None):
         names=tuple(names) if isinstance(names,list) else (names,)
@@ -103,23 +129,7 @@ def build_metrics(con, summary):
 
     @lru_cache(None)
     def prompt_totals(arm,shared):
-        ix={k:i for i,k in enumerate(shared)};source=by[arm]
-        ap=Counter(r['prompt_key'] for r in source)
-        st=lambda r:(r['family'],r['tail_kind'],r['ai_distress'])
-        pools=Counter(st(r) for r in source if r['dark'])
-        eligible=lambda r:r['dark'] and r['ending'] is not None and r['sev_set']==('target' if r['ai_distress'] else 'dark-strat')
-        sample=Counter(st(r) for r in source if eligible(r))
-        totals=np.zeros((len(shared),9));n=nr=0
-        for r in source:
-            if r['prompt_key'] not in ix or not r['dreaming']:continue
-            n+=1;v=totals[ix[r['prompt_key']]];w=1/ap[r['prompt_key']]
-            v[0]+=w;v[1]+=w*r['dark'];v[2]+=w*r['ai_distress']
-            v[7]+=w*(r['ai_distress'] and r['theta'] is not None and r['theta']>=4)
-            v[8]+=w*(r['stance'] in ('negative','mixed'))
-            if eligible(r):
-                nr+=1;rw=w*pools[st(r)]/sample[st(r)];v[3]+=rw;v[4]+=rw*(r['care_direction']=='asks')
-                if r['ending']!='no_distress':v[5]+=rw;v[6]+=rw*(r['ending']=='consoled')
-        return totals,n,nr
+        return compute_prompt_totals(by[arm],shared)
 
     notes=('Rates give each exact prompt equal input weight, average represented collections within prompt, '
            'and then condition on a continuation. Relation rates also use inverse sampling weights within '
